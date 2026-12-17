@@ -9,7 +9,7 @@ const port = 3000;
 dotenv.config();
 
 app.use(bodyParser.json());
-app.use(express.static(_dirname + '/public'));
+app.use(express.static(__dirname + '/public'));
 
 // Initialize Supabase Client
 const supabaseUrl = process.env.SUPABASE_URL;
