@@ -24,13 +24,7 @@ See [Developer Manual](#developer-manual) below, and the supporting files in the
 ## 2. Installation
 1. Clone the repo: `git clone [repo url]`
 2. Install dependencies: `npm install`
-3. Create a `.env` file in the project root with:
-   ```
-   SUPABASE_URL=
-   SUPABASE_KEY=
-   [add any other keys, e.g. flight API key]
-   ```
-   [Say where to get each value. Never put real values here.]
+
 4. Setup Supabse table: 
 ```sql
 create table snapshots (
