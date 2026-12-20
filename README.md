@@ -48,6 +48,10 @@ create table snapshots (
 
 ## 5. Server API
 
+| Method | Path | Description | Paramters | Resonse
+|-|-|-|-|-|
+| GET | /planes | Retrieve data of planes over a point within a radius. | Lat, long, radius | JSON with `ac` array of aircraft. 400 -> bad input. 500 -> external api failed. |
+
 ## 6. Known bugs
 
 ## 7. Roadmap

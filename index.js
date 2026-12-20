@@ -16,22 +16,35 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
-// app.get('/customers', async (req, res) => {
-//   console.log('Attempting to get all Customers');
+app.get('/planes', async (req, res) => {
+  console.log('Attempting to retrieve plane data given lat, lon, & rad');
+  const lat = req.query.lat;
+  const lon = req.query.lon;
+  const radius = req.query.radius;
 
-//   const { data, error } = await supabase.from('customer').select();
+  if (!lat || !lon || !radius) {
+    res.status(400).json({ message: 'Missing required query parameters: lat, lon, radius' });
+    return;
+  } else if (radius < 1 || radius > 100) {
+    res.status(400).json({ message: 'Radius must be between 1 and 100' });
+    return;
+  } else if (isNaN(lat) || isNaN(lon) || isNaN(radius)) {
+    res.status(400).json({ message: 'Latitude, Longitude, and Radius must be valid numbers' });
+    return;
+  }
 
-//   if (error) {
-//     console.log(`Error: ${JSON.stringify(error)}`);
-//     res.statusCode = 500;
-//     res.json({
-//       message: 'An error occurred when attempting to retrieve your data',
-//     });
-//   } else {
-//     console.log(`Recieved Data: ${JSON.stringify(data)}`);
-//     res.json(data);
-//   }
-// });
+  try {
+    const response = await fetch(`https://api.adsb.lol/v2/point/${lat}/${lon}/${radius}`);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch plane data: ${response.statusText}`);
+    }
+    const result = await response.json();
+    res.json(result);
+  } catch (error) {
+    console.error('Error fetching plane data:', error);
+    res.status(500).json({ message: 'An error occurred while fetching plane data' });
+  }
+});
 
 // app.post('/customer', async (req, res) => {
 //   console.log('Attempting to add Customer');
