@@ -31,6 +31,12 @@ app.get('/planes', async (req, res) => {
   } else if (isNaN(lat) || isNaN(lon) || isNaN(radius)) {
     res.status(400).json({ message: 'Latitude, Longitude, and Radius must be valid numbers' });
     return;
+  } else if (lat < -90 || lat > 90) {
+    res.status(400).json({ message: 'Latitude must be between -90 and 90' });
+    return;
+  } else if (lon < -180 || lon > 180) {
+    res.status(400).json({ message: 'Longitude must be between -180 and 180' });
+    return;
   }
 
   try {
@@ -43,6 +49,31 @@ app.get('/planes', async (req, res) => {
   } catch (error) {
     console.error('Error fetching plane data:', error);
     res.status(500).json({ message: 'An error occurred while fetching plane data' });
+  }
+});
+
+app.get('/zip', async (req, res) => {
+  console.log('Attempting to retrieve long and lat given zip code');
+  const zip = req.query.zip;
+
+  if (!zip) {
+    res.status(400).json({ message: 'Missing required query parameter: zip' });
+    return;
+  } else if (!/^\d{5}$/.test(zip)) {
+    res.status(400).json({ message: 'Zip code must be a 5-digit number' });
+    return;
+  }
+
+  try {
+    const response = await fetch(`https://api.zippopotam.us/us/${zip}`);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch zip code data: ${response.statusText}`);
+    }
+    const result = await response.json();
+    res.json(result);
+  } catch (error) {
+    console.error('Error fetching zip code data:', error);
+    res.status(500).json({ message: 'An error occurred while fetching zip code data' });
   }
 });
 

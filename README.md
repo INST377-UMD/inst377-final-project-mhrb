@@ -51,6 +51,7 @@ create table snapshots (
 | Method | Path | Description | Paramters | Resonse
 |-|-|-|-|-|
 | GET | /planes | Retrieve data of planes over a point within a radius. | Lat, long, radius | JSON with `ac` array of aircraft. 400 -> bad input. 500 -> external api failed. |
+| GET | /zip | Retrieve data of inputted zip code's location. | Lat, long | JSON array with place name, long, lat, state, state abbreviation. 400 -> inputted zip code error. 500 -> external API error. |
 
 ## 6. Known bugs
 
