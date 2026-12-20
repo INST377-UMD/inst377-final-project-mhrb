@@ -77,45 +77,71 @@ app.get('/zip', async (req, res) => {
   }
 });
 
-// app.post('/customer', async (req, res) => {
-//   console.log('Attempting to add Customer');
-//   console.log(`Request: ${JSON.stringify(req.body)}`);
+app.get('/snapshots', async (req, res) => {
+  console.log('Attempting to get snapshots from Supabase');
 
-//   const firstName = req.body.firstName;
-//   const lastName = req.body.lastName;
-//   const state = req.body.state;
+  const { data, error } = await supabase.from('snapshots').select().order('created_at', { ascending: false }).limit(100);
 
-//   if (!isValidStateAbbreviation(state)) {
-//     console.log(`State: ${state} is Invalid`);
-//     res.statusCode = 400;
-//     res.json({
-//       message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-//     });
-//     return;
-//   }
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when attempting to retrieve your data',
+    });
+  } else {
+    console.log(`Recieved Data: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
 
-//   const { data, error } = await supabase
-//     .from('customer')
-//     .insert([
-//       {
-//         customer_first_name: firstName,
-//         customer_last_name: lastName,
-//         customer_state: state,
-//       },
-//     ])
-//     .select();
+app.post('/snapshots', async (req, res) => {
+  console.log('Attempting to add snapshot to Supabase');
+  console.log(`Request: ${JSON.stringify(req.body)}`);
 
-//   if (error) {
-//     console.log(`Error: ${JSON.stringify(error)}`);
-//     res.statusCode = 500;
-//     res.json({
-//       message: 'An error occurred when attempting to save your data',
-//     });
-//   } else {
-//     console.log(`Saved Data: ${JSON.stringify(data)}`);
-//     res.json(data);
-//   }
-// });
+  const locLabel = req.body.locLabel;
+  const lat = req.body.lat;
+  const lon = req.body.lon;
+  const radius = req.body.radius;
+  const aircraftCount = req.body.aircraftCount;
+  const avgAltitude = req.body.avgAltitude;
+  const airlineCount = req.body.airlineCount;
+
+  if ( lat == null || lon == null || radius == null || aircraftCount == null) {
+    res.status(400).json({ message: 'Missing required fields in request body' });
+    return
+  }
+
+  if (lat.isNaN || lon.isNaN || radius.isNaN || aircraftCount.isNaN) {
+    res.status(400).json({ message: 'Latitude, Longitude, Radius, and Aircraft Count must be valid numbers' });
+    return
+  }
+
+  const { data, error } = await supabase
+    .from('snapshots')
+    .insert([
+      {
+        location_label: locLabel,
+        lat: lat,
+        lon: lon,
+        radius_nm: radius,
+        aircraft_count: aircraftCount,
+        avg_altitude: avgAltitude,
+        airlines: airlineCount,
+      },
+    ])
+    .select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when attempting to save your data',
+    });
+  } else {
+    console.log(`Saved Data: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
 
 app.listen(port, () => {
   console.log(`App is available on port: ${port}`);

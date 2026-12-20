@@ -49,7 +49,7 @@ async function drawPlanes(lat, lon, radius) {
 }
 
 // start with planes over the set map view
-drawPlanes(38.85, -77.04, 13);
+drawPlanes(38.85, -77.04, 10);
 
 document.getElementById('radar-search-btn').addEventListener('click', async () => {
     const zip = document.getElementById('radar-search').value;
