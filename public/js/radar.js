@@ -24,7 +24,7 @@ function makePlaneIcon(heading) {
 const planeLayer = L.layerGroup().addTo(map);
 
 
-async function drawPlanes(lat, lon, radius) {
+async function drawPlanes(lat, lon, radius, location) {
     planeLayer.clearLayers();
     try {
         const planeResponse = await fetch(`/planes?lat=${lat}&lon=${lon}&radius=${radius}`);
@@ -34,6 +34,26 @@ async function drawPlanes(lat, lon, radius) {
         const planeResult = await planeResponse.json();
         // display plane data on the map
         console.log(planeResult.ac);
+
+        //post data to supabase
+        lat = number(lat);
+        lon = number(lon);
+        radius = number(radius);
+        const snapshotResponse = await fetch('/snapshots', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                locLabel: location,
+                lat: lat,
+                lon: lon,
+                radius: radius,
+                aircraftCount: planeResult.ac.length,
+            }),
+        });
+
+        // display plane data on the map
         planeResult.ac.forEach(plane => {
             if (!plane.lat || !plane.lon) {
                 console.warn(`Plane ${plane.flight} has missing coordinates and will not be displayed.`);
@@ -49,7 +69,7 @@ async function drawPlanes(lat, lon, radius) {
 }
 
 // start with planes over the set map view
-drawPlanes(38.85, -77.04, 10);
+drawPlanes(38.85, -77.04, 10, 'Washington, DC');
 
 document.getElementById('radar-search-btn').addEventListener('click', async () => {
     const zip = document.getElementById('radar-search').value;
@@ -66,7 +86,7 @@ document.getElementById('radar-search-btn').addEventListener('click', async () =
 
         // fetch plane data
         const radius = 13;
-        drawPlanes(lat, lon, radius);
+        drawPlanes(lat, lon, radius, result.places[0]['place name']);
 
     } catch (error) {
         console.error('Error fetching zip code data:', error);
