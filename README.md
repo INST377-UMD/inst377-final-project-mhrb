@@ -37,9 +37,10 @@ create table snapshots (
   aircraft_count integer not null,
   avg_altitude integer,
   airlines jsonb
-);`
+);
+```
 
-**Libraries used:** [list each dependency and what it's for, including the front-end libraries Leaflet and Chart.js and how they're loaded.]
+**Libraries used:** 
 
 ## 3. Running the application
 
