@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Flight Trends</title>
+        <link rel="stylesheet" href="css/style.css">
+<!-- using chart from https://www.chartjs.org/docs/latest/getting-started/ :D -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <h1>Flight Trends</h1>
+
+        <nav id="main-nav">
+            <ul>
+                <li><a href="about.html">About</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="radar.html">Radar</a></li>
+                <li><a href="flight_trends.html">Flight Trends</a></li>
+            </ul>
+        </nav>
+
+        <div class="content-box">
+            <h2>Busiest Hours of planes flying overhead</h2>
+            <canvas id="plane_chart"></canvas>
+        </div>
