@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Overhead
 **Team:** Mustafa Husain, Rijool Bajaj
 
