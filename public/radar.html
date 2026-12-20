@@ -4,19 +4,20 @@
 <head>
     <title>Radar Chart</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""/>
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <!-- Make sure you put this AFTER Leaflet's CSS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin=""></script>
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <link rel="stylesheet" href="css/radar.css">
 </head>
 
 <body>
-    <header>
-        <input type="text" id="radar-search" placeholder="PLACEHOLDER MAYBE LAT LONG TWO OPTIONS">
-    </header>
+    <h1 id="heading">Radar Chart</h1>
+    <div class="search-container">
+        <input type="text" id="radar-search" placeholder="Input U.S. Zip Code">
+        <button class="button-37" role="button" id="radar-search-btn">Search</button>
+         <p id="status">Aircraft over Ronald Reagan Washington National Airport</p>
+    </div>
     <main>
         <div id="map"></div>
     </main>
