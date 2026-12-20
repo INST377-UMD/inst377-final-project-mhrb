@@ -50,10 +50,5 @@ create table snapshots (
 
 ## 6. Known bugs
 
-
 ## 7. Roadmap
--
-=======
-# inst377-final-project-mhrb
-Final project for INST377. Mustafa Husain &amp; Rijool Bajaj.
->>>>>>> main
+
