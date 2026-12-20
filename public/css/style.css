@@ -13,7 +13,7 @@ body{
     font-family: Verdana, Geneva, Tahoma, sans-serif
 }
 #main-nav{
-    background-color: rgb(152, 67, 84);
+    background-color: rgb(248, 76, 114);
     text-align: center;
 }
 #main-nav li {
@@ -29,7 +29,7 @@ body{
     padding: 0;
 }
 .content-box {
-    background-color: aliceblue;
+    background-color: rgb(50, 119, 180);
     color: black;
     border: 2px solid black;
     padding: 5px;
