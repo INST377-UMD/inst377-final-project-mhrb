@@ -8,10 +8,19 @@
     <!-- Make sure you put this AFTER Leaflet's CSS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/radar.css">
 </head>
 
 <body>
+    <nav id="main-nav">
+        <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="radar.html">Radar</a></li>
+            <li><a href="flight_trends.html">Flight Trends</a></li>
+        </ul>
+    </nav>
     <h1 id="heading">Radar Chart</h1>
     <div class="search-container">
         <input type="text" id="radar-search" placeholder="Input U.S. Zip Code">
