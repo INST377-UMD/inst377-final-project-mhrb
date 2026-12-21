@@ -36,9 +36,9 @@ async function drawPlanes(lat, lon, radius, location) {
         console.log(planeResult.ac);
 
         //post data to supabase
-        lat = number(lat);
-        lon = number(lon);
-        radius = number(radius);
+        lat = Number(lat);
+        lon = Number(lon);
+        radius = Number(radius);
         const snapshotResponse = await fetch('/snapshots', {
             method: 'POST',
             headers: {
