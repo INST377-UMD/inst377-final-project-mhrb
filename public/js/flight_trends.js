@@ -18,6 +18,7 @@ fetch('/snapshots')
                 datasets: [{
                         label: `Planes overhead`,
                         data: number_of_planes,
+                        backgroundColor: "#BB8a89",
                         borderWidth: 1,
                 }]
         }
